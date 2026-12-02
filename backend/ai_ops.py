@@ -23,9 +23,12 @@ logger = logging.getLogger(__name__)
 
 MODEL = "claude-opus-5-5"
 PRICE_PER_MTOK = {"input": 4.00, "output": 20.00}      # USD, list price for MODEL
+PRICES = {MODEL: PRICE_PER_MTOK, "claude-haiku-5-5": {"input": 0.10, "output": 0.50}}   # receipts are read with Haiku 5.5
 # Owner, 10 Nov 2026: no money is to be spent on AI beyond the monthly Claude subscription, which a website server cannot
 # use. Every AI call in the application (menu auto-fill, the nightly investigation) asks allowed() first, so this one line
 # keeps them all off. The descriptions in Analytics are written by rules instead (analyst.py).
+# One exception since (owner, 2 Dec 2026): reading receipt photos for the expense app, which has its own switch and
+# monthly limits in receipt_reader.py and is logged here like every other call.
 AI_OFF = True
 MONTHLY_CALL_CAP = 40
 MONTHLY_COST_CAP_USD = 5.00
@@ -54,7 +57,7 @@ SYSTEM = (
 
 
 def estimate_cost(input_tokens: int, output_tokens: int, model: str = MODEL) -> float:
-    price = PRICE_PER_MTOK if model == MODEL else {"input": 1.00, "output": 5.00}     # the dish auto-fill uses Haiku
+    price = PRICES.get(model) or {"input": 1.00, "output": 5.00}     # the dish auto-fill uses Haiku 4.5
     return round(input_tokens / 1e6 * price["input"] + output_tokens / 1e6 * price["output"], 5)
 
 
