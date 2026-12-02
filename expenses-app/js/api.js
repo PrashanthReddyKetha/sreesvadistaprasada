@@ -53,3 +53,5 @@ export const putReceipt = async (id, blob, type) => (await call(`/expenses/recei
 export const getReceipt = async (id) => (await call(`/expenses/receipts/${encodeURIComponent(id)}`)).blob();
 export const getState = async () => (await call("/expenses/state")).json();
 export const putState = async (s) => (await call("/expenses/state", { method: "PUT", json: s })).json();
+// A photographed receipt read on the server: { ok, receipt } or { ok: false, why }.
+export const readReceipt = async (images) => (await call("/expenses/read", { method: "POST", json: { images }, timeout: 150000 })).json();

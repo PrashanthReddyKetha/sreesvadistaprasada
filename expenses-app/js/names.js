@@ -5,8 +5,9 @@ import { key } from "./util.js";
 
 // [compare-as name, words that mean it]. The longest matching phrase wins, so "coconut milk" beats "coconut".
 const LIST = [
-  ["Sona Masoori rice", ["sona masoori", "sona masuri", "sona mahsuri", "sm rice"]],
-  ["Basmati rice", ["basmati"]],
+  ["Sona Masoori rice", ["sona masoori", "sona masuri", "sona mahsuri", "sonamasoori", "sonamasuri", "sm rice"]],
+  ["Basmati rice", ["basmati", "bsmti"]],
+  ["Long grain rice", ["long grain rice", "long grain white rice", "long grain extra", "long grain"]],
   ["Idli rice", ["idli rice", "idly rice", "parboiled rice"]],
   ["Ponni rice", ["ponni"]],
   ["Rice", ["rice"]],
@@ -32,12 +33,21 @@ const LIST = [
   ["Besan", ["besan", "gram flour", "senaga pindi"]],
   ["Rice flour", ["rice flour", "biyyam pindi"]],
   ["Ragi flour", ["ragi flour", "ragi", "finger millet", "nachni", "ragulu"]],
+  ["Chapati", ["chapatti", "chapati", "chapathi", "pulka roti", "phulka", "roti"]],
+  ["Wraps", ["wraps", "tortilla", "tortillas"]],
+  ["Bread", ["bread", "toastie", "loaf"]],
+  ["Self-raising flour", ["self raising flour", "self-raising flour", "self raising white flour"]],
+  ["Oats", ["porridge oats", "oats"]],
+  ["Idli dosa batter", ["dosa and idli batter", "idli dosa batter", "dosa batter", "idli batter", "batter"]],
+  ["Roasted chana dal (daria)", ["daria dal", "daria", "dalia", "roasted gram", "roasted chana", "putnalu"]],
   ["Chapati atta", ["atta", "chapati flour", "chapatti flour", "chakki", "wheat flour"]],
   ["Maida", ["maida", "plain flour"]],
   ["Jaggery", ["jaggery", "bellam", "gur", "gud"]],
   ["Sugar", ["sugar"]],
   ["Salt", ["salt"]],
   ["Tamarind", ["tamarind", "chintapandu", "imli"]],
+  ["Nalla karam podi", ["nalla karam"]],
+  ["Chicken masala", ["chicken curry masala", "chicken masala"]],
   ["Red chilli powder", ["chilli powder", "chili powder", "red chilli powder", "kashmiri chilli powder", "karam podi", "mirchi powder", "kashmiri chilli"]],
   ["Dry red chillies", ["dry red chilli", "dry red chillies", "dried red chilli", "dried red chillies", "whole red chilli", "whole red chillies", "endu mirapakaya", "guntur chilli", "byadgi"]],
   ["Turmeric powder", ["turmeric", "haldi", "pasupu"]],
@@ -59,13 +69,15 @@ const LIST = [
   ["Bay leaves", ["bay leaf", "bay leaves", "tej patta"]],
   ["Curry leaves", ["curry leaves", "curry leaf", "karivepaku", "kadi patta", "kari patta"]],
   ["Mint", ["mint", "pudina"]],
-  ["Green chillies", ["green chilli", "green chillies", "green chili", "green chilies", "pachi mirchi", "pachi mirapakaya", "finger chilli", "finger chillies"]],
+  ["Green chillies", ["green chilli", "green chillies", "green chili", "green chilies", "pachi mirchi", "pachi mirapakaya", "finger chilli", "finger chillies", "kenya chilli", "kenya chillies"]],
   ["Ginger", ["ginger", "allam", "adrak"]],
   ["Ginger paste", ["ginger paste", "crushed ginger", "minced ginger"]],
   ["Garlic", ["garlic", "vellulli", "lahsun"]],
   ["Garlic paste", ["garlic paste", "crushed garlic", "minced garlic"]],
   ["Ginger garlic paste", ["ginger garlic paste", "ginger & garlic paste", "ginger and garlic paste", "ginger garlic"]],
   ["Onions", ["onion", "onions", "ullipaya", "ullipayalu", "pyaz"]],
+  ["Spring onions", ["spring onion", "spring onions"]],
+  ["Red onions", ["red onion", "red onions"]],
   ["Shallots", ["shallots", "shallot", "sambar onions", "small onions"]],
   ["Tomatoes", ["tomato", "tomatoes", "tamata"]],
   ["Potatoes", ["potato", "potatoes", "aloo", "bangala dumpa"]],
@@ -78,6 +90,10 @@ const LIST = [
   ["Carrots", ["carrot", "carrots"]],
   ["Green beans", ["green beans", "french beans", "fine beans"]],
   ["Cabbage", ["cabbage"]],
+  ["Peppers", ["peppers", "capsicum", "bell pepper", "bell peppers"]],
+  ["Sweetcorn", ["sweetcorn", "sweet corn"]],
+  ["Peas", ["garden peas", "green peas", "peas"]],
+  ["Avocados", ["avocado", "avocados"]],
   ["Cauliflower", ["cauliflower"]],
   ["Spinach", ["spinach", "palak", "palakura"]],
   ["Cucumber", ["cucumber", "cucumbers"]],
@@ -98,13 +114,26 @@ const LIST = [
   ["Milk", ["milk", "whole milk", "semi skimmed", "semi-skimmed"]],
   ["Yogurt", ["yogurt", "yoghurt", "curd", "dahi", "perugu"]],
   ["Cheese", ["cheese", "cheddar"]],
+  ["Mozzarella", ["mozzarella"]],
+  ["Double cream", ["double cream"]],
   ["Eggs", ["egg", "eggs", "kodi guddu"]],
   ["Chicken", ["chicken", "kodi"]],
+  ["Whole chicken", ["whole chicken", "large chicken", "large whole chicken", "medium chicken"]],
+  ["Chicken thighs", ["chicken thigh", "chicken thighs"]],
+  ["Chicken legs", ["chicken leg", "chicken legs", "leg quarters"]],
+  ["Chicken drumsticks", ["chicken drum", "chicken drumsticks"]],
   ["Lamb / mutton", ["lamb", "mutton", "goat"]],
   ["Fish", ["fish", "tilapia", "salmon", "basa"]],
   ["Prawns", ["prawn", "prawns", "shrimp"]],
   ["Mango pulp", ["mango pulp"]],
   ["Pickle", ["pickle", "achar", "avakaya"]],
+  ["Aam papad", ["aam papad", "mango bar"]],
+  ["Dried rose petals", ["rose petals"]],
+  ["Pumpkin seeds", ["pumpkin seeds"]],
+  ["Sunflower seeds", ["sunflower seeds"]],
+  ["Chocolate spread", ["chocolate spread", "nutella"]],
+  ["Snacks", ["wheelos", "pop rings", "crisps", "kurkure", "namkeen", "bhujia"]],
+  ["Cider", ["cider"]],
   ["Papad", ["papad", "poppadoms", "poppadums", "appadalu", "appalam"]],
   ["Tea", ["tea"]],
   ["Coffee", ["coffee", "filter coffee"]],
@@ -142,8 +171,42 @@ export function standardize(raw, learned = {}) {
     }
   }
   // Not in the list: the printed name, tidied, so it at least lines up with itself next time.
-  const tidy = c.replace(/\b(asda|tesco|sainsbury'?s|lidl|aldi|extra special|finest|everyday|essentials|british|ktc|trs|natco|heera|laxmi|swad|taj|surya|east end|rajah|shan|mdh|everest|aachi|priya)\b/g, " ").replace(/\s+/g, " ").trim() || c;
+  const tidy = c.replace(/\b(the bakery at asda|just essentials by asda|just essentials|by asda|asda|tesco|sainsbury'?s|morrisons|co-op|lidl|aldi|extra special|finest|everyday|essentials|honest value|british|ktc|trs|natco|heera|laxmi|swad|taj|surya|east end|rajah|shan|mdh|everest|aachi|priya|top-op|sujash)\b/g, " ").replace(/\s+/g, " ").trim() || c;
   return { standard: tidy.charAt(0).toUpperCase() + tidy.slice(1), source: "guess" };
 }
 
 export const knownStandards = () => [...new Set(LIST.map(([s]) => s))];
+
+// The maker's name at the front of a product name, for the brand column.
+const BRANDS = [["The Bakery at Asda", "the bakery at asda"], ["Asda Just Essentials", "just essentials(?: by asda)?"], ["Asda", "asda"], ["Co-op", "co-op"],
+  ["Morrisons", "morrisons"], ["Tesco", "tesco"], ["Sainsbury's", "sainsbury'?s"], ["Lidl", "lidl"], ["Aldi", "aldi"], ["KTC", "ktc"], ["TRS", "trs"], ["Taj", "taj"],
+  ["Surya", "surya"], ["Laila", "laila"], ["Trophy", "trophy"], ["Riya's", "riya'?s"], ["Humza", "humza"], ["Mission", "mission"], ["Yummy", "yummy"],
+  ["Nutella", "nutella"], ["Silver Spoon", "silver spoon"], ["Kingsmill", "kingsmill"], ["Fairy", "fairy"], ["Kohinoor", "kohinoor"], ["Pura", "pura"],
+  ["Shankar", "shankar"], ["Thatchers", "thatchers"], ["Balaji", "balaji"], ["Anna's", "anna'?s"], ["Top-Op", "top-op"], ["Sujash", "sujash"],
+  ["Haldiram", "haldiram'?s?"], ["Heera", "heera"], ["Aachi", "aachi"], ["Natco", "natco"], ["East End", "east end"], ["Rajah", "rajah"], ["Shan", "shan"],
+  ["MDH", "mdh"], ["Everest", "everest"], ["Priya", "priya"], ["Swad", "swad"], ["Laxmi", "laxmi"]].map(([b, rx]) => [b, new RegExp(`^${rx}(?![a-z])`, "i")]);
+export function brandOf(raw) {
+  const n = String(raw || "").replace(/^\s*\d+\s*x\s+/i, "").replace(/^[^\p{L}\p{N}]+/u, "");
+  for (const [brand, rx] of BRANDS) if (rx.test(n)) return brand;
+  return "";
+}
+
+// Lines that are not for the business: alcohol and snacks start ticked "personal" (owner, 2 Dec 2026). Her own tick
+// or untick on a product is remembered and wins.
+const PERSONAL = /\b(cider|beer|lager|ale|wine|prosecco|champagne|vodka|whisky|whiskey|gin|rum|brandy|crisps|wheelos|pop rings|kurkure|namkeen|bhujia|chocolates?(?!\s+spread)|sweets|biscuits|cookies|aam papad|mango bar|ice cream|cola|energy drink)\b/;
+export function isPersonal(raw, learned = {}) {
+  const c = cleanName(raw);
+  if (c in learned) return !!learned[c];
+  return PERSONAL.test(c);
+}
+
+// What one box weighs when the invoice only says "1 box" (Deli Fresh). The owner's figures, 2 Dec 2026; a size she
+// sets on a line is remembered for that product and wins.
+const BOX_KG = [[/ginger/, 10], [/garlic/, 7], [/\blimes?\b/, 4.5], [/vine tomato/, 5], [/tomato/, 6.5], [/okra|bhindi/, 4], [/chill?i/, 2], [/carrot/, 10]];
+export function boxSize(raw, learned = {}) {
+  const c = cleanName(raw);
+  const own = learned[c];
+  if (own && own.qty > 0 && own.unit) return { qty: own.qty, unit: own.unit };
+  for (const [rx, kg] of BOX_KG) if (rx.test(c)) return { qty: kg, unit: "kg" };
+  return null;
+}

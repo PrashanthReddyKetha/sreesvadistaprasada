@@ -20,7 +20,7 @@ Programme records, decisions, risks and audits live in `docs/ops/` (its own git 
 | CI       | GitHub Actions `.github/workflows/ci.yml` | backend tests · lint/type-check/build · browser journeys | does **not** gate deploys |
 | Uptime   | `.github/workflows/keep-alive.yml` | cron `*/14` but GitHub runs it every 2–9 h in practice | emails the GitHub account on failure |
 
-`expenses-app/` is the owner's offline expense app (D-049): plain ES modules, IndexedDB, syncs to `/api/expenses` with the admin login; receipt reading is on-device (pdf.js, Tesseract in `vendor/`), tests `cd expenses-app && npm test`. Bump `VERSION` in `sw.js` when a shell file changes.
+`expenses-app/` is the owner's offline expense app (D-049): plain ES modules, IndexedDB, syncs to `/api/expenses` with the admin login; tests `cd expenses-app && npm test`. Bump `VERSION` in `sw.js` when a shell file changes. Receipts: PDFs are read on the phone (pdf.js) by a reader per layout in `js/parse.js` (Asda, Morrisons, Deliveroo, Sujash, supplier invoices); photos go to `POST /api/expenses/read` (`backend/receipt_reader.py`, Claude) when signed in and online, else Tesseract in `vendor/`. Every reading must close: lines − vouchers + delivery/fees = order total, less refunds = paid. Each line keeps shelf price, price after offers and price after vouchers; lines ticked personal stay out of the totals. The owner's real receipts are the fixtures in `tests/receipts.mjs`.
 
 `frontend/` (CRA) and `mobile/` (Expo) are legacy; `frontend/` is not deployed. **Work in `ssp-nextjs/`.**
 
@@ -45,7 +45,7 @@ Programme records, decisions, risks and audits live in `docs/ops/` (its own git 
 - Pricing is server-authoritative (`routes/orders.py` `price_with_coupon`); Stripe intents verified on status, purpose and exact pence; one intent per order/plan (unique sparse indexes)
 - Order Now has two days, Today's Menu and Pre-order (`docs/PREORDER.md`); each basket line carries its day and `orders.py` `line_day` decides. The biryani multi-buy is `offers.py` (Admin › Coupons switches it on, sets its price and times; `/kitchen-status` carries it to the site, `src/lib/offer.js` shows it)
 - Messaging: `notifications.py` (Resend with Idempotency-Key, Twilio), `whatsapp.py`, `automations.py` (consent-based audience, pause-all), `routes/comms.py`
-- AI: `ai_ops.py` (Opus nightly investigator, aggregates only, 40 calls / $5 a month) and menu auto-fill (Haiku) — both under `ai_ops.allowed()`
+- AI: `ai_ops.py` (Opus nightly investigator, aggregates only, 40 calls / $5 a month) and menu auto-fill (Haiku) — both under `ai_ops.allowed()`, which is off (`AI_OFF`). The one AI use that is on: reading receipt photos for the expense app (`receipt_reader.py`, Haiku 5.5, its own switch and limit of 300 receipts / $3 a month; owner, 2 Dec 2026)
 - Tests: `backend/tests/` (pytest, mongomock_motor; `conftest.py` fakes Stripe and providers, keeps the kitchen "open" and Dabba selling by default)
 
 ---

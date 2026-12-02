@@ -2,7 +2,7 @@
 // background; the reading tools (vendor/) are cached the first time they are used and never change.
 // Bump VERSION whenever a file in SHELL changes.
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const SHELL_CACHE = "shell-" + VERSION;
 const VENDOR_CACHE = "vendor-1";
 const SHELL = ["./", "index.html", "app.css", "manifest.webmanifest", "js/app.js", "js/util.js", "js/names.js", "js/parse.js",

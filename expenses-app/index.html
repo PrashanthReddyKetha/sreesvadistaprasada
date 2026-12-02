@@ -61,6 +61,10 @@
       <div class="panel-head"><h2>By supplier</h2><span class="status" id="supNote"></span></div>
       <div class="bars" id="supBars"></div>
     </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Savings, fees and refunds</h2><span class="status" id="mixNote"></span></div>
+      <div class="mix" id="mix"></div>
+    </div>
   </section>
 
   <section class="tabpanel" id="p-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden>
@@ -77,7 +81,7 @@
   <section class="tabpanel" id="p-prices" role="tabpanel" aria-labelledby="tab-prices" hidden>
     <div class="panel">
       <div class="panel-head"><h2>Item prices by supplier</h2><span class="status">From every itemised receipt</span></div>
-      <p class="muted">Prices are compared per kg, per litre or per piece, so a 5 kg bag and a 10 kg bag line up. The cheapest supplier's latest price is shown first.</p>
+      <p class="muted">Prices are compared per kg, per litre or per piece, so a 5 kg bag and a 10 kg bag line up. The cheapest supplier's latest price is shown first. The price is the shelf price after offers; "after vouchers" is what you really paid when an order voucher was used.</p>
       <div class="toolbar">
         <input id="priceSearch" type="search" placeholder="Search items" aria-label="Search items">
         <button class="btn small" id="itemsCsvBtn" type="button">Export items CSV</button>
@@ -109,14 +113,14 @@
       <div id="account" class="card"></div>
     </div>
     <div class="panel">
-      <h2>Reading receipts with no signal</h2>
+      <h2>Reading receipts</h2>
       <div id="offline" class="card"></div>
     </div>
     <div class="panel">
       <h2>Your suppliers</h2>
       <p class="muted">Receipts that mention one of these names are filed under it.</p>
       <form class="toolbar" id="supForm" novalidate>
-        <input id="supNew" placeholder="Add a supplier, e.g. Sujas" aria-label="New supplier" autocomplete="off">
+        <input id="supNew" placeholder="Add a supplier, e.g. Booker" aria-label="New supplier" autocomplete="off">
         <button class="btn" type="submit">Add</button>
       </form>
       <div class="chips" id="supList"></div>
@@ -125,6 +129,11 @@
       <h2>Names you have taught it</h2>
       <p class="muted">When you change the "Compare as" name of an item, the app remembers it for that product next time.</p>
       <div id="namesList"></div>
+    </div>
+    <div class="panel">
+      <h2>Box sizes and personal items</h2>
+      <p class="muted">When an invoice says only "1 box", the app uses the weight of one box. Change the quantity or unit on a line and it remembers that for the product. Lines ticked "Personal" stay out of the business totals; your ticks are remembered too.</p>
+      <div id="sizesList"></div>
     </div>
     <div class="panel">
       <h2>Backup</h2>
@@ -153,6 +162,7 @@
       Receipt
       <div class="receipt" id="receiptBox"></div>
       <div class="progress" id="readProgress" hidden><div id="readBar"></div></div>
+      <div class="readnotes" id="readNotes" hidden></div>
       <input id="fCamera" type="file" accept="image/*" capture="environment" hidden>
       <input id="fFile" type="file" accept="image/*,application/pdf" hidden>
     </div>
@@ -162,8 +172,12 @@
     </div>
     <label class="f">Category<select id="fCat"></select></label>
     <div class="grid2">
-      <label class="f">Supplier / shop<input id="fSupplier" placeholder="e.g. Sujas" autocomplete="off" list="suppliers"></label>
+      <label class="f">Supplier / shop<input id="fSupplier" placeholder="e.g. Sujash" autocomplete="off" list="suppliers"></label>
       <label class="f">Paid by<select id="fMethod"></select></label>
+    </div>
+    <div class="grid2">
+      <label class="f">Order or invoice number<input id="fRef" autocomplete="off" placeholder="Optional"></label>
+      <label class="f">Bought through<input id="fChannel" autocomplete="off" placeholder="e.g. Deliveroo"></label>
     </div>
     <div class="f">
       <span>Items <span class="light">(for groceries, to compare prices)</span></span>
@@ -174,6 +188,12 @@
           <button class="btn small" type="button" id="addItemBtn">+ Add item</button>
         </span>
       </div>
+      <div class="grid3">
+        <label class="f">Vouchers (£)<input id="fVouchers" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+        <label class="f">Delivery, fees, bags (£)<input id="fCharges" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+        <label class="f">Refunded (£)<input id="fRefund" inputmode="decimal" autocomplete="off" placeholder="0.00"></label>
+      </div>
+      <div class="sums" id="sums" hidden></div>
     </div>
     <label class="f">Note<textarea id="fNote" placeholder="What it was for"></textarea></label>
     <div id="confirmBox" hidden></div>

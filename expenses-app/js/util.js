@@ -21,9 +21,11 @@ export const ITEMISED = new Set(["ingredients", "packaging", "cleaning"]);
 export const METHODS = [["card", "Business card"], ["bank", "Bank transfer"], ["cash", "Cash"], ["personal", "Personal card (claim back)"]];
 export const METHOD = Object.fromEntries(METHODS);
 // Each unit converts to a base so different pack sizes compare fairly.
-export const UNITS = { kg: [1, "kg"], g: [0.001, "kg"], L: [1, "L"], ml: [0.001, "L"], each: [1, "each"], dozen: [12, "each"], pack: [1, "pack"], bunch: [1, "bunch"] };
-export const PER = { kg: "per kg", L: "per litre", each: "each", pack: "per pack", bunch: "per bunch" };
-export const SUPPLIERS = ["Asda", "Tesco", "Sainsbury's", "Lidl", "Aldi", "Sujas"];
+export const UNITS = { kg: [1, "kg"], g: [0.001, "kg"], L: [1, "L"], ml: [0.001, "L"], each: [1, "each"], dozen: [12, "each"], pack: [1, "pack"], bunch: [1, "bunch"], box: [1, "box"], bag: [1, "bag"] };
+export const PER = { kg: "per kg", L: "per litre", each: "each", pack: "per pack", bunch: "per bunch", box: "per box", bag: "per bag" };
+export const SUPPLIERS = ["Asda", "Tesco", "Sainsbury's", "Morrisons", "Lidl", "Aldi", "Co-op", "Sujash", "Deli Fresh"];
+// One spelling per supplier, so "Sujas" saved earlier and "SUJASH" on a receipt are the same shop in the price lists.
+export const canonSupplier = (s) => { const t = String(s || "").trim(); return /^suja'?s?h?$/i.test(t) ? "Sujash" : /^co-?op\b/i.test(t) ? "Co-op" : /^deli\s*fresh/i.test(t) ? "Deli Fresh" : t; };
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
 export const money = (p) => gbp.format((p || 0) / 100);
